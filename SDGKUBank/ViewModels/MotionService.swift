@@ -44,7 +44,7 @@ class MotionService{
             
             // the view sets a "flat" reference
             if reference == nil {
-                reference = attitude.copy as? CMAttitude
+                reference = attitude.copy() as? CMAttitude
             }
             
             

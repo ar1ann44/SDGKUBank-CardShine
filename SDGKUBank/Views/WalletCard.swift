@@ -22,10 +22,11 @@ struct WalletCard:View {
         RoundedRectangle(cornerRadius: 20)
             .fill(
                 LinearGradient(
-                    colors: [.indigo, .purple, .pink],
+                    colors: [.teal, .blue, .indigo],
                     startPoint: .topLeading,
-                    endPoint: .bottomLeading)
+                    endPoint: .bottomTrailing)
             )
+            .overlay(circles)
             .overlay(cardContent)
             .overlay(shine)
             .clipShape(RoundedRectangle(cornerRadius: 20))
@@ -63,12 +64,28 @@ struct WalletCard:View {
     }
     
     
+    // soft circles to decorate the card
+    private var circles:some View{
+        ZStack{
+            Circle()
+                .fill(.white.opacity(0.12))
+                .frame(width: 220, height: 220)
+                .offset(x: 130, y: -70)
+            Circle()
+                .fill(.white.opacity(0.08))
+                .frame(width: 180, height: 180)
+                .offset(x: 80, y: 90)
+        }
+    }
+    
     /// Sub View
     private var cardContent: some View{
         VStack(alignment: .leading){
             
             HStack{
                 Text("SDGKU Bank")
+                    .font(.title2)
+                    .bold()
                 Spacer()
                 Image(systemName: "wave.3.right")
             }
@@ -80,7 +97,9 @@ struct WalletCard:View {
             
             Spacer()
             
-            Text("XXXX XXXX XXX 0730")
+            Text("XXXX XXXX XXXX 0730")
+                .font(.headline)
+                .monospaced()
             HStack{
                 Text("Ariana Osuna")
                 Spacer()
